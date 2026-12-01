@@ -3,7 +3,11 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { formatDate } from "@/lib/formatDate"
 
+// Shows one job, from Remotive or from the live jobs in France.
+// France jobs have a "source" (Adzuna, Jooble, Devoteam…). Remotive jobs don't.
 function JobCard({ job, isSaved, onSave }) {
+  const source = job.source ?? "Remotive"
+
   return (
     <Card className="rise lift">
       <CardHeader>
@@ -13,7 +17,7 @@ function JobCard({ job, isSaved, onSave }) {
 
       <CardContent className="grid gap-3">
         <div className="flex flex-wrap gap-2">
-          <Badge variant="outline">{job.job_type.replace("_", " ")}</Badge>
+          {job.job_type && <Badge variant="outline">{job.job_type.replace("_", " ")}</Badge>}
           {/* long lists of countries must wrap instead of leaving the card */}
           <Badge
             variant="outline"
@@ -38,7 +42,7 @@ function JobCard({ job, isSaved, onSave }) {
             rel="noreferrer"
             className="text-sm text-opal-700 underline"
           >
-            View on Remotive
+            View on {source}
           </a>
         </div>
       </CardContent>
